@@ -147,3 +147,42 @@ html.lenis body {
 .product-card .product-photo,.gallery-card img,.about-visual>img{clip-path:none}
 .about-copy .about-points>div{opacity:1;translate:none}
 }
+
+
+/* Admin Panel navigation button */
+.nav .nav-admin{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:12px 16px;
+  border:1px solid var(--red);
+  border-radius:2px;
+  color:var(--red);
+  background:#fff;
+  font-size:12px;
+  font-weight:700;
+  white-space:nowrap;
+  transition:background-color .22s ease,color .22s ease,transform .22s ease,box-shadow .22s ease;
+}
+.nav .nav-admin span{font-size:14px;line-height:1}
+.nav .nav-admin:hover{
+  color:#fff;
+  background:var(--red);
+  transform:translateY(-2px);
+  box-shadow:0 8px 18px #9d251b22;
+}
+@media(max-width:1100px) and (min-width:701px){
+  .nav{gap:10px}
+  .nav .nav-admin{padding:10px 11px;font-size:11px}
+  .nav .nav-cta{padding:10px 11px}
+}
+@media(max-width:700px){
+  .nav .nav-admin{
+    width:100%;
+    margin-top:8px;
+    padding:13px 15px;
+    justify-content:center;
+    font-size:13px;
+  }
+}
