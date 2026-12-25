@@ -67,3 +67,26 @@ html.lenis body {
 .lenis.lenis-smooth {
   scroll-behavior: auto !important;
 }
+
+/* GSM cinematic entrance and architectural motion */
+.gate-intro{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;overflow:hidden;background:#202526;pointer-events:none}
+.gate-panel{position:absolute;top:0;bottom:0;width:50.2%;background:linear-gradient(135deg,#292f30 0%,#171b1c 100%);will-change:transform}
+.gate-panel-left{left:0;border-right:1px solid #ffffff22;box-shadow:18px 0 45px #0003}
+.gate-panel-right{right:0;border-left:1px solid #ffffff22;box-shadow:-18px 0 45px #0003}
+.gate-brand{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;color:#fff;letter-spacing:2px;text-align:center}
+.gate-logo{display:grid;place-items:center;width:86px;height:70px;margin-bottom:17px;background:var(--red);font:800 34px Manrope,sans-serif;letter-spacing:-3px;box-shadow:0 12px 35px #0004}
+.gate-brand strong{font:700 17px Manrope,sans-serif;letter-spacing:3px}
+.gate-brand small{margin-top:7px;color:#d8b6b1;font-size:9px;letter-spacing:2.5px}
+.gate-center-line{position:absolute;z-index:1;left:50%;top:0;bottom:0;width:1px;background:#ffffff20}
+.hero{overflow:hidden;background-size:cover;animation:heroKenBurns 14s ease-in-out .2s both}
+@keyframes heroKenBurns{0%{background-size:108% auto}100%{background-size:100% auto}}
+.product-photo{background-size:100%;transition:background-size .8s cubic-bezier(.2,.7,.2,1),filter .5s ease}
+.product-card:hover .product-photo{background-size:110%;filter:saturate(1.12)}
+.about-visual img{transition:transform .9s cubic-bezier(.2,.7,.2,1),filter .6s ease}
+.about-visual:hover img{transform:scale(1.035);filter:saturate(1.08)}
+.gallery-card img{will-change:transform}
+.btn-red,.nav-cta{position:relative;overflow:hidden}
+.btn-red::after,.nav-cta::after{content:'';position:absolute;inset:0;transform:translateX(-120%) skewX(-18deg);background:linear-gradient(90deg,transparent,#ffffff35,transparent);transition:transform .65s ease}
+.btn-red:hover::after,.nav-cta:hover::after{transform:translateX(120%) skewX(-18deg)}
+@media(prefers-reduced-motion:reduce){.hero{animation:none}.gate-intro{display:none}}
+@media(max-width:700px){@keyframes heroKenBurns{0%{background-size:auto 108%}100%{background-size:auto 100%}}.gate-brand strong{font-size:14px}.gate-brand small{font-size:8px}}
