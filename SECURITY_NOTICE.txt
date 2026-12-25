@@ -1,0 +1,11 @@
+IMPORTANT SECURITY ACTION REQUIRED
+
+The previously uploaded .env file contained live-looking MongoDB credentials, a JWT signing secret, and an admin password. Treat every value in that file as compromised. Do not copy those values into the new deployment.
+
+Before publishing:
+1. In MongoDB Atlas, rotate the database user's password (or delete that user and create a new least-privilege user). Update the new MONGODB_URI in hosting environment variables.
+2. Replace JWT_SECRET with a new random secret. This invalidates previously issued admin tokens.
+3. Change the admin password. If the admin user already exists in MongoDB, changing ADMIN_PASSWORD alone will not update its stored password hash. Reset the admin password hash through a controlled, trusted admin maintenance process.
+4. Remove the exposed .env from any Git history/repository and rotate any other credential that was ever committed or shared.
+5. Add RESEND_API_KEY only in Vercel/hosting environment variables. Never place it in React source, VITE_ variables, HTML or Git.
+6. Verify the sending domain in Resend before using RESEND_FROM_EMAIL.
